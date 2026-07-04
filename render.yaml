@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: lizon-audio-room-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: ROOM_INACTIVE_CLEANUP_MINUTES
+        value: 120
+      - key: MAX_MEMBERS_PER_ROOM
+        value: 50
+      - key: MAX_QUEUE_SIZE
+        value: 100
+      - key: RATE_LIMIT_WINDOW_MS
+        value: 60000
+      - key: RATE_LIMIT_MAX
+        value: 100

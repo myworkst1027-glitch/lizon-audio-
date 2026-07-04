@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-base text-ink font-body antialiased;
+    background-color: #07080D;
+    overscroll-behavior: none;
+  }
+  ::selection {
+    background: rgba(124, 108, 255, 0.35);
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid #33E1ED;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.05] backdrop-blur-2xl border border-white/[0.08] shadow-glass;
+  }
+  .glass-strong {
+    @apply bg-white/[0.08] backdrop-blur-2xl border border-white/[0.12] shadow-glass;
+  }
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5
+      font-display font-semibold text-[15px] text-base
+      bg-accent-gradient
+      shadow-[0_8px_24px_rgba(124,108,255,0.35)]
+      transition-transform duration-200 ease-out
+      active:scale-[0.97] hover:brightness-110;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5
+      font-display font-semibold text-[15px] text-ink
+      glass transition-all duration-200 ease-out
+      active:scale-[0.97] hover:bg-white/[0.09];
+  }
+  .btn-icon {
+    @apply inline-flex items-center justify-center rounded-full w-11 h-11
+      glass transition-all duration-200 ease-out
+      active:scale-90 hover:bg-white/[0.10];
+  }
+  .input-glass {
+    @apply w-full rounded-2xl glass px-4 py-3.5 text-ink placeholder:text-ink-faint
+      focus:border-accent-violet/60 focus:bg-white/[0.07] transition-colors duration-200 outline-none;
+  }
+  .code-digit {
+    @apply w-11 h-14 sm:w-12 sm:h-16 text-center text-2xl font-mono font-semibold
+      rounded-xl glass text-ink
+      focus:border-accent-cyan/60 outline-none transition-colors;
+  }
+  .divider-label {
+    @apply flex items-center gap-3 text-xs uppercase tracking-widest text-ink-faint my-6;
+  }
+  .divider-label::before, .divider-label::after {
+    content: '';
+    @apply flex-1 h-px bg-white/10;
+  }
+}
+
+/* ---- Liquid wave loader (signature element) ---- */
+.liquid-loader {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+.liquid-blob {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #7C6CFF 0%, #33E1ED 100%);
+  animation: liquid-morph 3.2s ease-in-out infinite, wave-float 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 24px rgba(124, 108, 255, 0.55));
+}
+.liquid-blob.delay {
+  animation-delay: -1.6s;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}
+
+/* Ambient aurora background used across full-screen views */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  background: #07080D;
+  overflow: hidden;
+  z-index: -1;
+}
+.aurora-bg::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background-image: radial-gradient(45% 45% at 25% 25%, rgba(124,108,255,0.30) 0%, transparent 65%),
+    radial-gradient(40% 40% at 80% 20%, rgba(51,225,237,0.22) 0%, transparent 65%),
+    radial-gradient(50% 50% at 50% 90%, rgba(255,107,157,0.16) 0%, transparent 65%);
+  animation: wave-float-slow 14s ease-in-out infinite;
+}
+.aurora-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.035) 1px, transparent 0);
+  background-size: 26px 26px;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #F4F5FA 0%, #7C6CFF 25%, #33E1ED 50%, #F4F5FA 75%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
